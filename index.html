@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E6B45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rendement">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Calculateur de rendement – taille des arbres fruitiers</title>
+<style>
+:root{--bg:#EDF1EA;--card:#FAFBF8;--ink:#1B2A22;--mute:#5B6B61;--line:#D3DCD0;--leaf:#2E6B45;--fruit:#7A2E5E;--warn:#9A5B00;--warnbg:#FBF0D9;
+--font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A15;--card:#1A241E;--ink:#E7EEE8;--mute:#9AAA9F;--line:#2B3A30;--leaf:#6FBE8A;--fruit:#D58BBB;--warn:#F2C26B;--warnbg:#3A2E12}}
+:root[data-theme="dark"]{--bg:#121A15;--card:#1A241E;--ink:#E7EEE8;--mute:#9AAA9F;--line:#2B3A30;--leaf:#6FBE8A;--fruit:#D58BBB;--warn:#F2C26B;--warnbg:#3A2E12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.15;font-weight:800;margin:8px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:1.05rem;font-weight:600;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:1.1rem;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--leaf);outline-offset:1px;border-color:var(--leaf)}
+.hint{font-size:.75rem;color:var(--mute);margin-top:3px}
+.hero{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{color:#0E1A12}}
+:root[data-theme="dark"] .hero{color:#0E1A12}
+.hero .big{font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.hero .unit{font-size:1.1rem;font-weight:600;margin-left:6px}
+.hero p{margin:6px 0 0;opacity:.9}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border-left:3px solid var(--fruit);padding:2px 0 2px 10px}
+.stat b{display:block;font-size:1.25rem;font-weight:800}
+.stat span{font-size:.8rem;color:var(--mute)}
+.scn{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;font-size:.9rem}
+.bar{height:26px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar i{display:flex;align-items:center;height:100%;padding-left:8px;font-style:normal;font-weight:600;font-size:.8rem;color:#fff;background:var(--fruit);white-space:nowrap;min-width:max-content}
+.row:nth-child(2) .bar i{background:var(--leaf)}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:.9rem;margin-top:10px}
+.alert:empty{display:none}
+.formulas{font-size:.85rem;color:var(--mute)}
+.formulas li{margin-bottom:6px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-4px 0 6px}
+.btn{font:inherit;font-weight:600;font-size:1rem;padding:12px 10px;border-radius:10px;border:1.5px solid var(--leaf);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.main{background:var(--leaf);color:var(--card)}
+.btn:focus-visible{outline:3px solid var(--fruit);outline-offset:2px}
+#msg{min-height:1.2em;margin:0 0 14px;text-align:center}
+@media (max-width:380px){.grid,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Rendement potentiel d’un verger</h1>
+<p class="sub">Renseignez vos comptages après la taille. Les résultats se mettent à jour en direct.</p>
+
+<section>
+<h2>Vos comptages</h2>
+<div class="grid">
+<div><label for="cult">Culture</label><select id="cult"><option value="">Choisir une culture</option><option>Pommier</option><option>Poirier</option><option>Pêcher</option><option>Nectarinier</option><option>Abricotier</option><option>Prunier</option><option>Cerisier</option><option>Cognassier</option><option>Figuier</option><option>Grenadier</option><option>Oranger</option><option>Citronnier</option><option>Olivier</option><option>Amandier</option><option>Autre</option></select></div>
+<div><label for="vari">Nom de la variété</label><input id="vari" type="text" placeholder="Ex. : Gala" autocomplete="off"></div>
+<div><label for="charp">Charpentes par arbre</label><input id="charp" type="number" inputmode="decimal" min="0" value="4"></div>
+<div><label for="rm">Rameaux mixtes (baguettes) par charpente</label><input id="rm" type="number" inputmode="decimal" min="0" value="12"></div>
+<div><label for="fr">Fruits par rameau mixte</label><input id="fr" type="number" inputmode="decimal" min="0" step="0.1" value="5"><div class="hint">Repère : 4 à 6</div></div>
+<div><label for="pds">Poids moyen d’un fruit (g)</label><input id="pds" type="number" inputmode="decimal" min="0" value="180"><div class="hint">Selon variété : 90 à 350 g</div></div>
+<div><label for="n">Nombre d’arbres comptés</label><input id="n" type="number" inputmode="numeric" min="1" value="11"><div class="hint">Minimum 11 arbres</div></div>
+<div><label for="ha">Arbres par hectare</label><input id="ha" type="number" inputmode="decimal" min="0" value="1000"></div>
+<div style="grid-column:1/-1"><label for="len">Longueur moyenne d’un rameau mixte (cm)</label><input id="len" type="number" inputmode="decimal" min="0" value="55"><div class="hint">Repère : 50 à 60 cm</div></div>
+</div>
+<div class="alert" id="alert" role="status"></div>
+</section>
+
+<section class="hero" aria-live="polite">
+<div><span class="big" id="rha">0</span><span class="unit">t / ha</span></div>
+<p>Rendement moyen par hectare</p>
+<p id="who"></p>
+</section>
+
+<div class="actions">
+<button type="button" class="btn" id="reset">Réinitialiser</button>
+<button type="button" class="btn main" id="share">Partager les résultats</button>
+</div>
+<div class="hint" id="msg" role="status"></div>
+
+<section>
+<h2>Résultats principaux</h2>
+<div class="stats">
+<div class="stat"><b id="kgArbre">0</b><span>Rendement moyen par arbre (kg)</span></div>
+<div class="stat"><b id="frArbre">0</b><span>Fruits moyens par arbre</span></div>
+<div class="stat"><b id="kgHa">0</b><span>Rendement par hectare (kg)</span></div>
+<div class="stat"><b id="frHa">0</b><span>Fruits totaux par hectare</span></div>
+</div>
+</section>
+
+<section>
+<h2>Statistiques complémentaires</h2>
+<div class="stats">
+<div class="stat"><b id="rmArbre">0</b><span>Rameaux mixtes par arbre</span></div>
+<div class="stat"><b id="rmHa">0</b><span>Rameaux mixtes par hectare</span></div>
+<div class="stat"><b id="m2">0</b><span>Rendement par m² (kg)</span></div>
+<div class="stat"><b id="kgLin">0</b><span>Rendement par mètre linéaire de rameau (kg)</span></div>
+<div class="stat"><b id="frLin">0</b><span>Fruits par mètre linéaire de rameau</span></div>
+<div class="stat"><b id="linHa">0</b><span>Rameaux par hectare, longueur totale (km)</span></div>
+<div class="stat"><b id="tot">0</b><span>Production des arbres comptés (kg)</span></div>
+<div class="stat"><b id="surf">0</b><span>Surface équivalente (m²)</span></div>
+</div>
+</section>
+
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var F=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0});
+var F2=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2});
+function v(i){var x=parseFloat($(i).value);return isFinite(x)&&x>0?x:0}
+function calc(c,r,f,p,ha){var rmA=c*r,frA=rmA*f,kgA=frA*p/1000;return{rmA:rmA,frA:frA,kgA:kgA,kgHa:kgA*ha}}
+function run(){
+ var c=v("charp"),r=v("rm"),f=v("fr"),p=v("pds"),n=v("n"),ha=v("ha"),L=v("len");
+ var b=calc(c,r,f,p,ha);
+ $("rha").textContent=F2.format(b.kgHa/1000);
+ var cu=$("cult").value,va=$("vari").value.trim();
+ $("who").textContent=[cu,va&&"variété "+va].filter(Boolean).join(", ");
+ $("kgArbre").textContent=F2.format(b.kgA);
+ $("frArbre").textContent=F.format(b.frA);
+ $("kgHa").textContent=F.format(b.kgHa);
+ $("frHa").textContent=F.format(b.frA*ha);
+ $("rmArbre").textContent=F.format(b.rmA);
+ $("rmHa").textContent=F.format(b.rmA*ha);
+ $("m2").textContent=F2.format(ha*b.kgA/10000);
+ var Lm=L/100,frLin=Lm>0?f/Lm:0;
+ $("frLin").textContent=F2.format(frLin);
+ $("kgLin").textContent=F2.format(frLin*p/1000);
+ $("linHa").textContent=F2.format(b.rmA*ha*Lm/1000);
+ $("tot").textContent=F.format(n*b.kgA);
+ $("surf").textContent=ha>0?F.format(n/ha*10000):"0";
+ var w=[];
+ if(n>0&&n<11)w.push("Moins de 11 arbres comptés : l’estimation est peu fiable.");
+ if(f&&(f<4||f>6))w.push("Fruits par rameau hors du repère habituel (4 à 6).");
+ if(p&&(p<90||p>350))w.push("Poids du fruit hors du repère habituel (90 à 350 g).");
+ if(L&&(L<50||L>60))w.push("Longueur de rameau hors du repère habituel (50 à 60 cm).");
+ $("alert").innerHTML=w.join("<br>");
+}
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",run)});
+function say(t){$("msg").textContent=t;setTimeout(function(){$("msg").textContent=""},3500)}
+$("reset").addEventListener("click",function(){
+ document.querySelectorAll("input").forEach(function(e){e.value=e.defaultValue});
+ $("cult").selectedIndex=0;run();say("Valeurs réinitialisées.");
+});
+function summary(){
+ var cu=$("cult").value,va=$("vari").value.trim(),t="Estimation de rendement"+(cu?" – "+cu:"")+(va?" ("+va+")":"")+"\n\n";
+ t+="Comptages : "+$("charp").value+" charpentes, "+$("rm").value+" rameaux mixtes par charpente, "+$("fr").value+" fruits par rameau, "+$("pds").value+" g par fruit, "+$("ha").value+" arbres/ha.\n\n";
+ t+="Rendement par hectare : "+$("rha").textContent+" t ("+$("kgHa").textContent+" kg)\n";
+ t+="Rendement par arbre : "+$("kgArbre").textContent+" kg\n";
+ t+="Fruits par arbre : "+$("frArbre").textContent+"\n";
+ t+="Fruits par hectare : "+$("frHa").textContent+"\n";
+ t+="Rendement par m² : "+$("m2").textContent+" kg\n";
+ t+="Rameaux mixtes par arbre : "+$("rmArbre").textContent+"\n";
+ t+="Rendement par mètre linéaire de rameau : "+$("kgLin").textContent+" kg";
+ return t;
+}
+function copy(t){
+ try{return navigator.clipboard.writeText(t).then(function(){say("Résultats copiés, vous pouvez les coller.")})}catch(e){}
+ var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+ try{document.execCommand("copy");say("Résultats copiés, vous pouvez les coller.")}catch(e){say("Copie impossible sur cet appareil.")}
+ document.body.removeChild(a);
+}
+$("share").addEventListener("click",function(){
+ var t=summary();
+ if(navigator.share){navigator.share({title:"Estimation de rendement",text:t}).catch(function(e){if(e&&e.name!=="AbortError")copy(t)})}
+ else{copy(t)}
+});
+run();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>

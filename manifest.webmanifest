@@ -1,0 +1,17 @@
+{
+  "name": "Rendement des arbres fruitiers",
+  "short_name": "Rendement",
+  "description": "Calculateur de rendement potentiel pour les tailleurs d’arbres fruitiers, utilisable hors ligne.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EDF1EA",
+  "theme_color": "#2E6B45",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

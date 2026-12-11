@@ -1,0 +1,13 @@
+Application « Rendement des arbres fruitiers » (hors ligne)
+
+Contenu : index.html, manifest.webmanifest, sw.js, dossier icons.
+
+Mise en ligne : déposez tout le contenu de ce dossier à la racine d’un hébergement HTTPS
+(Netlify Drop, GitHub Pages, Cloudflare Pages…). Le HTTPS est obligatoire pour le mode hors ligne.
+
+Utilisation : ouvrez l’adresse une première fois avec du réseau, puis
+- Android (Chrome) : menu ⋮ > Installer l’application
+- iPhone (Safari) : Partager > Sur l’écran d’accueil
+Ensuite l’application s’ouvre et calcule sans connexion.
+
+Mise à jour : après toute modification, changez le numéro dans sw.js (rendement-v1 > rendement-v2).
